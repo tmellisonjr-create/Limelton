@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup · Limelton Help</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">L</div><div class="title">Limelton Help</div>
+  <nav><a href="index.html">Overview</a><a class="here" href="setup.html">Setup</a><a href="operation.html">At the show</a><a href="troubleshooting.html">Troubleshooting</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Setup</h1>
+<p class="lead">Do this once on the show computer. It takes about 15 minutes.</p>
+
+<h2>1. What you need</h2>
+<ul>
+  <li>A Windows 10 or 11 computer (64-bit). This is usually the same computer that runs Ableton Live and AbleSet.</li>
+  <li><b>AbleSet</b> running with your setlist loaded in Ableton Live.</li>
+  <li>A <b>LimeDJ</b> account with API access, and a LimeDJ show for the gig.</li>
+</ul>
+
+<h2>2. Install Limelton</h2>
+<ol>
+  <li>Copy the <code>Limelton</code> folder to the computer, for example to <code>C:\Program Files\Limelton</code> or <code>Documents\Limelton</code>. Nothing else needs to be installed.</li>
+  <li>Double-click <code>Limelton.exe</code>.</li>
+  <li>If Windows shows <i>Windows protected your PC</i>, click <b>More info</b>, then <b>Run anyway</b>. This appears because Limelton isn't from the Microsoft Store.</li>
+</ol>
+<p>The Limelton window opens. A small green, amber, or red <b>L</b> also appears in the notification area. On Windows 11 it may be hidden under the <b>^</b> arrow near the clock.</p>
+
+<h2>3. Connect to LimeDJ</h2>
+<ol>
+  <li>In the LimeDJ dashboard, create an API key (in your account's API settings).</li>
+  <li>In Limelton, open <b>Settings</b> at the bottom of the window.</li>
+  <li>Paste the key into <b>LimeDJ API key</b> and click <b>Save</b>.</li>
+</ol>
+<p>The LimeDJ light turns green, and the <b>Show</b> list fills with your active LimeDJ shows.</p>
+<div class="note">Treat the API key like a password. Limelton stores it in Windows Credential Manager, not in a file. If the key is ever shared by mistake, create a new one in LimeDJ and paste it into Limelton again.</div>
+
+<h2>4. Connect to AbleSet</h2>
+<ul>
+  <li>If AbleSet runs on <b>this computer</b>, leave <b>AbleSet address</b> as <code>http://127.0.0.1</code>.</li>
+  <li>If AbleSet runs on <b>another computer</b> on the same network, enter that computer's IP address, for example <code>http://192.168.1.50</code>. AbleSet shows its address in its own window.</li>
+</ul>
+<p>Click <b>Save</b>. The AbleSet light turns green and shows the setlist's name.</p>
+
+<h2>5. Prepare the LimeDJ song database</h2>
+<p>Limelton matches each request to a song in AbleSet by its title. For this to work reliably:</p>
+<ul>
+  <li>Upload a song database to LimeDJ that lists only songs in your AbleSet setlist, with <b>titles spelled the way AbleSet shows them</b>. Capital letters, punctuation, accents, and "&amp;" versus "and" don't matter.</li>
+  <li>Use a CSV file with the artist in the first column and the title in the second, with no header row.</li>
+</ul>
+
+<h2>6. Set up each LimeDJ show</h2>
+<p>In the show's settings in LimeDJ:</p>
+<table>
+  <tr><th>Setting</th><th>Use</th><th>Why</th></tr>
+  <tr><td>Accept requests</td><td>On</td><td>Otherwise guests see "requests are not being accepted."</td></tr>
+  <tr><td>Database Requests Only</td><td>On</td><td>Guests can only pick songs you can play, so every request matches.</td></tr>
+  <tr><td>Repeat requests</td><td>Always allowed</td><td>In karaoke, different singers can request the same song. Limelton handles repeats (see <a href="operation.html#repeats">Repeats</a>).</td></tr>
+</table>
+
+<h2>7. Choose the veto window</h2>
+<p><b>Veto window (seconds)</b> is how long Limelton waits before adding a new request, so you have time to cancel it. The default is 30 seconds; it can be 0 to 600. Click <b>Save</b> after changing it.</p>
+
+<h2>8. Start with Windows (recommended)</h2>
+<p>Tick <b>Start Limelton when Windows starts</b> and click <b>Save</b>. Then the band only needs to turn on the computer and open AbleSet: Limelton starts by itself, waits for AbleSet and LimeDJ, and picks the show.</p>
+<div class="tip">If you move the Limelton folder later, open Limelton from its new location and tick the box again.</div>
+
+<h2>How Limelton picks the show</h2>
+<p>Each day, Limelton automatically selects the LimeDJ show dated today, if there is exactly one. A "day" runs from 6 AM to 6 AM, so a gig that goes past midnight stays on the same show. If there's no show today, or more than one, it keeps the show chosen last, or you pick one from the <b>Show</b> list. A show you pick by hand stays selected for the rest of that day.</p>
+
+<h2>Where Limelton keeps its files</h2>
+<ul>
+  <li>Settings and request history: <code>%APPDATA%\Limelton</code> (<code>settings.json</code> and <code>limelton.db</code>).</li>
+  <li>LimeDJ API key: Windows Credential Manager, under <code>Limelton/LimeDJ API key</code>.</li>
+</ul>
+</main>
+<footer class="wrap">Limelton · Copyright © 2026 BDNI Consulting. Free software under the MIT License. Support: <a href="mailto:bdni.consulting@gmail.com">bdni.consulting@gmail.com</a>. LimeDJ, AbleSet, and Ableton Live are trademarks of their respective owners.</footer>
+</body>
+</html>

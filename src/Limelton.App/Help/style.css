@@ -1,0 +1,32 @@
+:root { --green: #2ea043; --amber: #db9a04; --red: #cf222e; --ink: #1f2328; --muted: #59636e; --line: #d1d9e0; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fafafa; }
+header { background: #fff; border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; gap: 14px; padding: 14px 24px; }
+header .logo { width: 36px; height: 36px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700;
+  display: grid; place-items: center; font-size: 20px; }
+header .title { font-size: 20px; font-weight: 600; }
+nav { margin-left: auto; display: flex; gap: 18px; flex-wrap: wrap; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover, nav a.here { color: var(--ink); text-decoration: underline; }
+.wrap { max-width: 860px; margin: 0 auto; }
+main { padding: 8px 24px 48px; }
+h1 { font-size: 28px; margin: 28px 0 8px; }
+h2 { font-size: 21px; margin: 32px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 22px 0 6px; }
+p, li { max-width: 72ch; }
+.lead { font-size: 18px; color: var(--muted); }
+code, kbd { font: 14px Consolas, monospace; background: #eef1f4; padding: 1px 5px; border-radius: 4px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; background: #fff; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px; border: 1px solid var(--line); }
+th { background: #f3f5f7; font-weight: 600; }
+.note { background: #fff8e5; border-left: 4px solid var(--amber); padding: 10px 14px; margin: 14px 0; }
+.tip { background: #eaf6ec; border-left: 4px solid var(--green); padding: 10px 14px; margin: 14px 0; }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+.g { background: var(--green); } .a { background: var(--amber); } .r { background: var(--red); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 20px 0; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; color: inherit; text-decoration: none; }
+.card:hover { border-color: var(--green); }
+.card b { display: block; font-size: 17px; margin-bottom: 4px; }
+.card span { color: var(--muted); }
+footer { color: var(--muted); font-size: 13px; padding: 18px 24px 30px; border-top: 1px solid var(--line); }

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · Limelton Help</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">L</div><div class="title">Limelton Help</div>
+  <nav><a href="index.html">Overview</a><a href="setup.html">Setup</a><a href="operation.html">At the show</a><a class="here" href="troubleshooting.html">Troubleshooting</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Troubleshooting</h1>
+<p class="lead">If something isn't connected, Limelton stops adding requests and keeps trying every few seconds. Nothing is lost: requests that arrive meanwhile are added once the connection is back.</p>
+
+<h2>LimeDJ messages</h2>
+<table>
+  <tr><th>Message</th><th>What to do</th></tr>
+  <tr><td>No LimeDJ API key</td><td>Paste a key in <b>Settings</b> and click <b>Save</b>. See <a href="setup.html">Setup</a>.</td></tr>
+  <tr><td>LimeDJ rejected the API key</td><td>The key was deleted or mistyped. Create a new key in LimeDJ and paste it again.</td></tr>
+  <tr><td>Can't reach LimeDJ</td><td>Check the computer's internet connection. Limelton retries by itself.</td></tr>
+  <tr><td>LimeDJ rate limit reached</td><td>LimeDJ limits how often it can be asked. Limelton waits and continues. If it happens often, close other tools that use the same API key.</td></tr>
+  <tr><td>No active shows</td><td>The LimeDJ account has no active show. Create or activate the show in LimeDJ.</td></tr>
+  <tr><td>Choose a show</td><td>There's no show dated today, or more than one. Pick the show in the <b>Show</b> list.</td></tr>
+  <tr><td>LimeDJ sent an unexpected reply; retrying</td><td>LimeDJ answered with a web page instead of data, usually during maintenance. Limelton retries by itself.</td></tr>
+  <tr><td>Show is not active in LimeDJ</td><td>The selected show was ended or deactivated. Pick another show.</td></tr>
+</table>
+
+<h2>AbleSet messages</h2>
+<table>
+  <tr><th>Message</th><th>What to do</th></tr>
+  <tr><td>Can't reach AbleSet. Is it running and connected to Live?</td><td>Start AbleSet and open the setlist in Live. If AbleSet is on another computer, check the <b>AbleSet address</b> in Settings and that both computers are on the same network.</td></tr>
+  <tr><td>Playing a song that's hidden in the setlist; requests wait until it ends</td><td>The band jumped to a song that isn't in the visible setlist, so there's no place to queue after it. New requests are added as soon as a song from the setlist plays. Nothing to do.</td></tr>
+  <tr><td>Connected, but requests show <b>Failed</b></td><td>AbleSet refused the change. Make sure AbleSet isn't password-protected, then restart AbleSet. Failed requests can be added by hand in AbleSet.</td></tr>
+</table>
+
+<h2>Requests</h2>
+<h3>A request shows "No match"</h3>
+<p>The song title in LimeDJ doesn't match any song in the AbleSet setlist. Fix the title in the LimeDJ song database so it's spelled as in AbleSet, then ask the guest to request it again. Turning on <b>Database Requests Only</b> in LimeDJ prevents requests for songs you don't have.</p>
+
+<h3>A repeat stays "Waiting"</h3>
+<p>That's expected: AbleSet holds each song only once, so the repeat is added after the earlier copy has played. See <a href="operation.html#repeats">Repeats</a>.</p>
+
+<h3>Requests aren't being added</h3>
+<ul>
+  <li>Check that the icon isn't amber because of <b>Pause</b>. Click <b>Resume</b>.</li>
+  <li>Check that the right show is selected.</li>
+  <li>Requests older than 12 hours are ignored on purpose, so old test requests don't flood the setlist.</li>
+</ul>
+
+<h3>A canceled request is still in LimeDJ</h3>
+<p><b>Skip</b> in Limelton only changes AbleSet; LimeDJ can't be updated by Limelton. Mark the request <b>Not Available</b> in LimeDJ if the audience shouldn't see it.</p>
+
+<h2>The program</h2>
+<h3>I can't find the Limelton window</h3>
+<p>Start <code>Limelton.exe</code> again. If it's already running, this opens its window. You can also click the <b>L</b> in the notification area. On Windows 11 it may be under the <b>^</b> arrow.</p>
+
+<h3>Limelton didn't start with Windows</h3>
+<p>Open Limelton, open <b>Settings</b>, tick <b>Start Limelton when Windows starts</b>, and click <b>Save</b>. If the Limelton folder was moved, do this again from the new location. Windows can also turn startup programs off in <b>Settings &gt; Apps &gt; Startup</b>.</p>
+
+<h3>Something else</h3>
+<p>The <b>Activity</b> list in the window shows everything Limelton did and any errors. If that doesn't explain it, report the problem as described below.</p>
+
+<h2 id="report">Reporting a problem</h2>
+<p>If Limelton does something unexpected, email BDNI Consulting at <a href="mailto:bdni.consulting@gmail.com?subject=Limelton%20problem%20report"><b>bdni.consulting@gmail.com</b></a>. A good report makes the problem much quicker to find. Please include:</p>
+<ol>
+  <li><b>The details from About.</b> Click <b>About</b> (under the Pause button, or <b>About Limelton</b> in the icon's menu), then click <b>Copy details</b> and paste the result into your message. It contains the version, the connection status, and the AbleSet address. It does <b>not</b> contain your LimeDJ API key.</li>
+  <li><b>What happened, and what you expected</b>, in a sentence or two. For example: "Jane's request for Wonderwall never showed up in AbleSet."</li>
+  <li><b>When it happened</b> (the time is enough), plus the singer and song if it was about a request.</li>
+  <li><b>A screenshot of the Limelton window.</b> Press <kbd>Windows</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, select the window, then paste the picture into your message. Make sure the <b>Activity</b> list around that time is visible.</li>
+</ol>
+<div class="note">Never send your LimeDJ API key. Nobody needs it to look into a problem. If you shared it by mistake, create a new key in LimeDJ and paste it into Limelton's Settings.</div>
+<p>If you're asked for more information, the <b>Open the data folder</b> link in About opens the folder with Limelton's settings and request history.</p>
+</main>
+<footer class="wrap">Limelton · Copyright © 2026 BDNI Consulting. Free software under the MIT License. Support: <a href="mailto:bdni.consulting@gmail.com">bdni.consulting@gmail.com</a>. LimeDJ, AbleSet, and Ableton Live are trademarks of their respective owners.</footer>
+</body>
+</html>

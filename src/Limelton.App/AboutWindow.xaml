@@ -1,0 +1,51 @@
+<Window x:Class="Limelton.App.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About Limelton" Width="520" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        FontFamily="Segoe UI" FontSize="13" Background="#FAFAFA">
+    <StackPanel Margin="20">
+        <DockPanel>
+            <Image Source="pack://application:,,,/Limelton.ico" Width="56" Height="56" Margin="0,0,16,0" VerticalAlignment="Top" />
+            <StackPanel>
+                <TextBlock Text="Limelton" FontSize="24" FontWeight="SemiBold" />
+                <TextBlock x:Name="VersionText" Foreground="#555" />
+                <TextBlock x:Name="DescriptionText" TextWrapping="Wrap" Margin="0,8,0,0" />
+            </StackPanel>
+        </DockPanel>
+
+        <TextBlock x:Name="CopyrightText" Margin="0,16,0,0" FontWeight="SemiBold" />
+        <TextBlock Text="Free and open-source software under the MIT License, provided as is, without warranty. See LICENSE.txt."
+                   TextWrapping="Wrap" Foreground="#555" Margin="0,2,0,0" />
+        <TextBlock Margin="0,8,0,0" TextWrapping="Wrap">
+            <Run Text="Support: " />
+            <Hyperlink Click="Email_Click">bdni.consulting@gmail.com</Hyperlink>
+            <Run Text=" (click Copy details below and paste them into your email)" Foreground="#555" />
+        </TextBlock>
+
+        <TextBlock Text="System" FontWeight="SemiBold" Margin="0,16,0,4" />
+        <Border Background="White" BorderBrush="#DDD" BorderThickness="1" Padding="8,6">
+            <TextBox x:Name="DetailsText" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                     FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" />
+        </Border>
+        <TextBlock Margin="0,6,0,0">
+            <Hyperlink Click="DataFolder_Click">Open the data folder</Hyperlink>
+            <Run Text="   " />
+            <Hyperlink Click="Help_Click">Help</Hyperlink>
+        </TextBlock>
+
+        <TextBlock Text="Acknowledgments" FontWeight="SemiBold" Margin="0,16,0,4" />
+        <TextBlock TextWrapping="Wrap" Foreground="#444">
+            Built with .NET (MIT License) and Microsoft.Data.Sqlite (MIT License), which includes SQLite (public domain).
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Foreground="#666" Margin="0,8,0,0" FontSize="12">
+            LimeDJ, AbleSet, and Ableton Live are trademarks of their respective owners.
+            Limelton is an independent product and is not affiliated with or endorsed by them.
+        </TextBlock>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button x:Name="CopyButton" Content="Copy details" Padding="12,4" Click="Copy_Click" />
+            <Button Content="OK" Padding="24,4" Margin="8,0,0,0" IsDefault="True" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

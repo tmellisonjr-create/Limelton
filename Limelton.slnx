@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Limelton.App/Limelton.App.csproj" />
+    <Project Path="src/Limelton.Core/Limelton.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Limelton.Core.Tests/Limelton.Core.Tests.csproj" />
+  </Folder>
+</Solution>

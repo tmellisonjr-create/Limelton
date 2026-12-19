@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At the show · Limelton Help</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">L</div><div class="title">Limelton Help</div>
+  <nav><a href="index.html">Overview</a><a href="setup.html">Setup</a><a class="here" href="operation.html">At the show</a><a href="troubleshooting.html">Troubleshooting</a></nav>
+</div></header>
+<main class="wrap">
+<h1>At the show</h1>
+<p class="lead">Once it's set up, Limelton needs no attention. This page explains what you see and what you can do when a change is needed.</p>
+
+<h2>Before the show</h2>
+<ol>
+  <li>Turn on the show computer and start Ableton Live and AbleSet with the setlist.</li>
+  <li>Make sure Limelton is running. Its <b>L</b> is in the notification area, or open <code>Limelton.exe</code>.</li>
+  <li>Check the window: both lights green, and the right show in the <b>Show</b> list.</li>
+</ol>
+
+<h2>The window</h2>
+<table>
+  <tr><th>Part</th><th>What it shows</th></tr>
+  <tr><td><b>LimeDJ</b> and <b>AbleSet</b> lights</td><td>Green means connected. Any other color shows a message saying what's wrong. See <a href="troubleshooting.html">Troubleshooting</a>.</td></tr>
+  <tr><td><b>Show</b></td><td>The LimeDJ show Limelton is watching. Pick another one here if needed.</td></tr>
+  <tr><td><b>Pause</b></td><td>Stops adding new requests until you click <b>Resume</b>. Requests keep arriving and wait.</td></tr>
+  <tr><td><b>Playing / Next</b></td><td>The current and next song in AbleSet.</td></tr>
+  <tr><td><b>Requests</b></td><td>Every request for the show, with its time, song, singer, and status.</td></tr>
+  <tr><td><b>Activity</b></td><td>A log of everything Limelton did, newest at the bottom.</td></tr>
+</table>
+<p>Closing the window doesn't stop Limelton. It keeps working in the notification area. To open the window again, click the <b>L</b> icon or start <code>Limelton.exe</code> again. To stop Limelton, right-click the icon and choose <b>Exit</b>.</p>
+
+<h3>The notification-area icon</h3>
+<p><span class="dot g"></span><b>Green</b>: working. &nbsp; <span class="dot a"></span><b>Amber</b>: paused, starting, or no show chosen. &nbsp; <span class="dot r"></span><b>Red</b>: LimeDJ or AbleSet isn't connected. Hover over the icon for details. Right-click it to pause, pick a show, open help, or exit.</p>
+
+<h2>Request statuses</h2>
+<table>
+  <tr><th>Status</th><th>Meaning</th></tr>
+  <tr><td>Adding in <i>N</i> s</td><td>New request inside the veto window. It will be added when the countdown ends.</td></tr>
+  <tr><td>Queued</td><td>In the AbleSet setlist, waiting its turn.</td></tr>
+  <tr><td>Waiting: waiting for the earlier <i>song</i> to play</td><td>A repeat of a song that's already queued or playing. See <a href="#repeats">Repeats</a>.</td></tr>
+  <tr><td>Playing now</td><td>AbleSet is on this song.</td></tr>
+  <tr><td>Played</td><td>AbleSet has moved past it ("skipped past in AbleSet" means the band jumped from an earlier song to a later one, over it).</td></tr>
+  <tr><td>Vetoed</td><td>Canceled before it was added: Not Available or deleted in LimeDJ, or skipped in Limelton.</td></tr>
+  <tr><td>Taken out</td><td>Canceled after it was added. Limelton removed it from the queue.</td></tr>
+  <tr><td>No match</td><td>The requested song couldn't be found in the AbleSet setlist. Check the spelling in the LimeDJ song database.</td></tr>
+  <tr><td>Ignored</td><td>Too old (requested more than 12 hours ago) or already marked played in LimeDJ when Limelton first saw it.</td></tr>
+  <tr><td>Failed</td><td>AbleSet refused the change three times. See <a href="troubleshooting.html">Troubleshooting</a>.</td></tr>
+</table>
+
+<h2>Changing what happens</h2>
+<h3>Cancel a request (veto)</h3>
+<p>Do any of these, before or after it's added:</p>
+<ul>
+  <li>In LimeDJ, mark it <b>Not Available</b> or delete it. This also updates what the audience sees.</li>
+  <li>In Limelton, click <b>Skip</b> on its row. This only affects AbleSet; LimeDJ still lists the request.</li>
+</ul>
+<p>Changed your mind? Set it back to requested in LimeDJ, and Limelton adds it again right away (or keeps it, if it hadn't been taken out yet).</p>
+<p>If it was already queued, Limelton takes it out of the queue. If the song was in the setlist before it was requested, Limelton puts it back where it was. A request that's already playing is left alone.</p>
+
+<h3>Add a request right away</h3>
+<p>Click <b>Add now</b> on a row that's counting down to skip the rest of its veto window.</p>
+
+<h3>Pause everything</h3>
+<p>Click <b>Pause</b> (or use the icon's menu) during a break, a speech, or a set that shouldn't be changed. Requests keep arriving and are added, in order, after you click <b>Resume</b>.</p>
+
+<h3>Reorder in AbleSet</h3>
+<p>You can still drag songs around in AbleSet. New requests are always added after the last requested song that hasn't been played yet.</p>
+<p>To change the order of requests (for example, to put two drop-D songs together), do it in AbleSet, after they've been added. LimeDJ doesn't tell Limelton about reordering in its own list, so Limelton always adds requests in the order they were made.</p>
+
+<h3>Using the setlist editor in AbleSet</h3>
+<p>AbleSet's setlist editor keeps your changes in the browser until you click ✓, then saves the whole setlist as it was when you opened it, plus your changes. A request Limelton added while the editor was open gets undone:</p>
+<ul>
+  <li>If the song was moved back before the current song, Limelton notices and adds it again, in its turn ("Moved before the current song by a setlist edit; adding it again").</li>
+  <li>If the song was hidden again, it looks the same as taking it out by hand, so it shows as <b>Taken out</b>. To get it back, send the request again or add it in AbleSet.</li>
+</ul>
+<p>The simplest way to avoid both: click <b>Pause</b> in Limelton before you open the setlist editor and <b>Resume</b> after you click ✓.</p>
+
+<h2 id="repeats">Repeats</h2>
+<p>An AbleSet setlist can contain each song only once. If someone requests a song that's already queued or playing, Limelton keeps the new request <b>waiting</b>. When the earlier one has played, Limelton adds the repeat at the end of the request queue, in its turn.</p>
+
+<h2>What about "Playing Now" in LimeDJ?</h2>
+<p>Marking songs <b>Playing Now</b> or <b>Played</b> in LimeDJ only updates what the audience sees. It doesn't start anything in Live, and Limelton doesn't need it: Limelton follows what AbleSet actually plays.</p>
+
+<h2>If the person who runs Limelton isn't there</h2>
+<p>With <b>Start Limelton when Windows starts</b> turned on, nobody needs to touch it: start the computer and AbleSet, and requests flow into the setlist. Anyone can open the LimeDJ dashboard to mark a request <b>Not Available</b> if it shouldn't be played.</p>
+</main>
+<footer class="wrap">Limelton · Copyright © 2026 BDNI Consulting. Free software under the MIT License. Support: <a href="mailto:bdni.consulting@gmail.com">bdni.consulting@gmail.com</a>. LimeDJ, AbleSet, and Ableton Live are trademarks of their respective owners.</footer>
+</body>
+</html>

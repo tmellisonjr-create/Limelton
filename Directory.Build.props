@@ -1,0 +1,12 @@
+﻿<Project>
+  <!-- Product information shared by every Limelton project (shown in About and in file Properties). -->
+  <PropertyGroup>
+    <Product>Limelton</Product>
+    <Company>BDNI Consulting</Company>
+    <Authors>BDNI Consulting</Authors>
+    <Copyright>Copyright © 2026 BDNI Consulting</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Description>Adds approved LimeDJ song requests to the AbleSet setlist automatically.</Description>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+</Project>

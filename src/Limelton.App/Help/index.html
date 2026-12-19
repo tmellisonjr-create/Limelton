@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limelton Help</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">L</div><div class="title">Limelton Help</div>
+  <nav><a class="here" href="index.html">Overview</a><a href="setup.html">Setup</a><a href="operation.html">At the show</a><a href="troubleshooting.html">Troubleshooting</a></nav>
+</div></header>
+<main class="wrap">
+<h1>What Limelton does</h1>
+<p class="lead">Limelton puts audience song requests from LimeDJ into your AbleSet setlist automatically, in the order they came in, so nobody has to type them in during the show.</p>
+
+<p>Limelton runs quietly in the Windows notification area (system tray). Every few seconds it checks your LimeDJ show for new requests. When one arrives, it waits a short <b>veto window</b> (30 seconds unless you change it), then moves that song into place in AbleSet's setlist, right after the songs that were requested before it.</p>
+
+<p>Limelton never starts or stops playback. Your band still presses play in AbleSet when the singer and band are ready. Limelton only arranges what comes next.</p>
+
+<div class="cards">
+  <a class="card" href="setup.html"><b>Setup</b><span>Install Limelton, connect it to LimeDJ and AbleSet, and prepare your LimeDJ show.</span></a>
+  <a class="card" href="operation.html"><b>At the show</b><span>What you see in the window, how to veto or rush a request, and how repeats work.</span></a>
+  <a class="card" href="troubleshooting.html"><b>Troubleshooting</b><span>What the colored lights mean and how to fix common problems.</span></a>
+  <a class="card" href="troubleshooting.html#report"><b>Reporting a problem</b><span>What to send, including the <b>Copy details</b> button in About.</span></a>
+</div>
+
+<h2>How a request flows</h2>
+<ol>
+  <li>A guest requests a song on the LimeDJ page for your show.</li>
+  <li>Limelton sees it within about 5 seconds and shows <i>Adding in 30 s</i>.</li>
+  <li>During the veto window you can cancel it: mark it <b>Not Available</b> or delete it in LimeDJ, or click <b>Skip</b> in Limelton.</li>
+  <li>When the window ends, Limelton moves the song into the AbleSet setlist after the other requests that are still waiting to be played. It now shows <i>Queued</i>.</li>
+  <li>When AbleSet plays it, Limelton shows <i>Playing now</i>, then <i>Played</i>.</li>
+</ol>
+
+<h2>The parts</h2>
+<table>
+  <tr><th>Program</th><th>Its job</th></tr>
+  <tr><td><b>LimeDJ</b></td><td>Collects requests from the audience and shows the audience the queue.</td></tr>
+  <tr><td><b>AbleSet</b> with <b>Ableton Live</b></td><td>Holds the setlist and plays the songs.</td></tr>
+  <tr><td><b>Limelton</b></td><td>Reads requests from LimeDJ and arranges them in AbleSet's setlist.</td></tr>
+</table>
+</main>
+<footer class="wrap">Limelton · Copyright © 2026 BDNI Consulting. Free software under the MIT License. Support: <a href="mailto:bdni.consulting@gmail.com">bdni.consulting@gmail.com</a>. LimeDJ, AbleSet, and Ableton Live are trademarks of their respective owners.</footer>
+</body>
+</html>
